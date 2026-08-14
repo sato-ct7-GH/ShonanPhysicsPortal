@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湘南高校 物理 — 基本知識の確認ポータル</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface2: #eef1f6;
+  --border: #d0d8e8;
+  --accent: #1a6fd4;
+  --text: #1a2236;
+  --text-muted: #4a5a7a;
+  --text-dim: #8a9ab8;
+  --c-mech:  #1a6fd4;
+  --c-therm: #e06c00;
+  --c-wave:  #0a9e6e;
+  --c-em:    #7c3aed;
+  --c-atom:  #c62828;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 60px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #1a3a6a 0%, #1a6fd4 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 20px;
+  position: sticky; top: 0; z-index: 20;
+}
+.header-inner {
+  max-width: 760px; margin: 0 auto;
+  display: flex; align-items: center; gap: 14px;
+}
+.header-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.header-icon svg { width: 22px; height: 22px; }
+.header-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.02rem; font-weight: 700; color: #fff;
+  letter-spacing: 0.04em;
+}
+.header-sub {
+  font-size: 0.74rem; color: rgba(255,255,255,0.82);
+  margin-top: 2px; letter-spacing: 0.03em;
+}
+
+/* ── 本体 ── */
+.hub-main {
+  max-width: 760px; margin: 0 auto;
+  padding: 28px 20px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+
+.hub-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+.hub-intro strong { color: var(--text); }
+.hub-intro .mode-chip {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 0.76rem;
+  margin: 0 2px;
+  white-space: nowrap;
+}
+
+/* ── 分野カード ── */
+.field-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.field-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 20px 13px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.field-roman {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.76rem; font-weight: 700; color: #fff;
+  width: 28px; height: 28px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; letter-spacing: 0.02em;
+}
+.field-name-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em;
+}
+.field-name-en {
+  font-size: 0.72rem; color: var(--text-dim);
+  letter-spacing: 0.08em; margin-top: 1px; text-transform: uppercase;
+}
+.field-count {
+  margin-left: auto; font-size: 0.72rem;
+  color: var(--text-dim); white-space: nowrap;
+}
+
+/* ── ボタングリッド ── */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; padding: 16px;
+}
+@media (min-width: 540px) {
+  .btn-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.topic-btn {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  padding: 12px 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 86px;
+  text-decoration: none;
+  color: inherit;
+}
+.topic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.topic-btn:active { transform: translateY(0); }
+.topic-btn.topic-btn-active { background: var(--surface); border-width: 2px; }
+
+.topic-num-badge {
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; flex-shrink: 0;
+}
+.topic-label {
+  font-weight: 600; line-height: 1.3;
+  color: var(--text); letter-spacing: 0.02em;
+}
+.topic-meta {
+  font-size: 0.62rem; color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+/* ── フッター ── */
+.hub-foot {
+  max-width: 760px; margin: 0 auto;
+  padding: 4px 20px;
+  font-size: 0.72rem; color: var(--text-dim);
+  text-align: center; line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="header-title">神奈川県立湘南高等学校 物理</div>
+      <div class="header-sub">基本知識の確認 — 5 分野 14 単元 852 問</div>
+    </div>
+  </div>
+</header>
+
+<div class="hub-main">
+
+  <div class="hub-intro">
+    単元を選ぶと、その単元の確認アプリが開きます。どのアプリも
+    <span class="mode-chip">🔰 初学</span><span class="mode-chip">📖 自習</span><span class="mode-chip">📤 送信</span>
+    の3つのモードがあります。<br>
+    <strong>はじめて学ぶときは初学モード、復習は自習モード</strong>で何度でも解けます。
+    先生に記録を残すときだけ<strong>送信モード</strong>を使い、組番号と氏名を入力してください。
+  </div>
+
+    <!-- 力学 -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-roman" style="background:var(--c-mech);">I</div>
+        <div>
+          <div class="field-name-jp" style="color:var(--c-mech);">力学</div>
+          <div class="field-name-en">Mechanics</div>
+        </div>
+        <span class="field-count">7 単元 ・ 274 問</span>
+      </div>
+      <div class="btn-grid">
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/kinematics/" target="_blank" rel="noopener"
+           title="MEC01　§1 基本知識　§2 等加速度直線運動の公式の導出　§3 落体の運動">
+          <div class="topic-num-badge" style="background:var(--c-mech);">1</div>
+          <div class="topic-label" style="font-size:0.72rem;">速度と加速度</div>
+          <div class="topic-meta">3節 / 38問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/dynamics/" target="_blank" rel="noopener"
+           title="MEC02　§1 力と運動の３法則、摩擦力　§2 ２体の運動　§3 圧力と浮力、抵抗力">
+          <div class="topic-num-badge" style="background:var(--c-mech);">2</div>
+          <div class="topic-label" style="font-size:0.64rem;">力と運動の法則</div>
+          <div class="topic-meta">3節 / 54問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/energy/" target="_blank" rel="noopener"
+           title="MEC03　§1 基本知識　§2 仕事とエネルギーの関係　§3 非保存力がする仕事">
+          <div class="topic-num-badge" style="background:var(--c-mech);">3</div>
+          <div class="topic-label" style="font-size:0.64rem;">仕事とエネルギー</div>
+          <div class="topic-meta">3節 / 41問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/moment/" target="_blank" rel="noopener"
+           title="MEC04　§1 基本知識">
+          <div class="topic-num-badge" style="background:var(--c-mech);">4</div>
+          <div class="topic-label" style="font-size:0.64rem;">力のモーメント</div>
+          <div class="topic-meta">1節 / 15問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/momentum/" target="_blank" rel="noopener"
+           title="MEC05　§1 基本知識　§2 運動量保存則の導出　§3 重心の運動">
+          <div class="topic-num-badge" style="background:var(--c-mech);">5</div>
+          <div class="topic-label" style="font-size:0.72rem;">力積と運動量</div>
+          <div class="topic-meta">3節 / 31問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/circular_shm/" target="_blank" rel="noopener"
+           title="MEC06　§1 等速円運動の基本　§2 慣性力と円運動　§3 単振動の基本　§4 水平ばね振り子　§5 鉛直ばね振り子　§6 単振り子　§7 単振動のエネルギー">
+          <div class="topic-num-badge" style="background:var(--c-mech);">6</div>
+          <div class="topic-label" style="font-size:0.64rem;">円運動と単振動</div>
+          <div class="topic-meta">7節 / 60問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-mech);"
+           href="https://sato-ct7-gh.github.io/Gravity_study/" target="_blank" rel="noopener"
+           title="MEC07　§1 ケプラーの法則　§2 宇宙速度　§3 重力と万有引力　§4 人工衛星">
+          <div class="topic-num-badge" style="background:var(--c-mech);">7</div>
+          <div class="topic-label" style="font-size:0.72rem;">万有引力</div>
+          <div class="topic-meta">4節 / 35問</div>
+        </a>
+      </div>
+    </div>
+    <!-- 熱力学 -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-roman" style="background:var(--c-therm);">II</div>
+        <div>
+          <div class="field-name-jp" style="color:var(--c-therm);">熱力学</div>
+          <div class="field-name-en">Thermodynamics</div>
+        </div>
+        <span class="field-count">1 単元 ・ 58 問</span>
+      </div>
+      <div class="btn-grid">
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-therm);"
+           href="https://sato-ct7-gh.github.io/thermo/" target="_blank" rel="noopener"
+           title="THM01　§1 熱と温度　§2 諸法則　§3 気体分子運動論　§4 状態変化　§5 P-Vグラフ　§6 モル比熱と断熱変化">
+          <div class="topic-num-badge" style="background:var(--c-therm);">1</div>
+          <div class="topic-label" style="font-size:0.72rem;">熱力学</div>
+          <div class="topic-meta">6節 / 58問</div>
+        </a>
+      </div>
+    </div>
+    <!-- 波動 -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-roman" style="background:var(--c-wave);">III</div>
+        <div>
+          <div class="field-name-jp" style="color:var(--c-wave);">波動</div>
+          <div class="field-name-en">Waves</div>
+        </div>
+        <span class="field-count">2 単元 ・ 199 問</span>
+      </div>
+      <div class="btn-grid">
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-wave);"
+           href="https://sato-ct7-gh.github.io/wave_sound/" target="_blank" rel="noopener"
+           title="WAV01　§1 波の基本①　§2 波の基本②　§3 音波　§4 ドップラー効果">
+          <div class="topic-num-badge" style="background:var(--c-wave);">1</div>
+          <div class="topic-label" style="font-size:0.64rem;">波の基本と音波</div>
+          <div class="topic-meta">4節 / 78問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-wave);"
+           href="https://sato-ct7-gh.github.io/light/" target="_blank" rel="noopener"
+           title="WAV02　§1 光波の基本　§2 干渉の基本　§3 ヤングの実験　§4 回折格子　§5 薄膜　§6 ニュートンリング　§7 くさび型ガラス　§8 レンズと鏡">
+          <div class="topic-num-badge" style="background:var(--c-wave);">2</div>
+          <div class="topic-label" style="font-size:0.72rem;">光波</div>
+          <div class="topic-meta">8節 / 121問</div>
+        </a>
+      </div>
+    </div>
+    <!-- 電磁気 -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-roman" style="background:var(--c-em);">IV</div>
+        <div>
+          <div class="field-name-jp" style="color:var(--c-em);">電磁気</div>
+          <div class="field-name-en">Electromagnetism</div>
+        </div>
+        <span class="field-count">3 単元 ・ 234 問</span>
+      </div>
+      <div class="btn-grid">
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-em);"
+           href="https://sato-ct7-gh.github.io/Static-electricity/" target="_blank" rel="noopener"
+           title="ELE01　§1 電荷・電場・電位・クーロンの法則・ガウスの法則　§2 電場・電位・静電気力による位置エネルギー　§3 コンデンサーその1　§4 コンデンサーその2">
+          <div class="topic-num-badge" style="background:var(--c-em);">1</div>
+          <div class="topic-label" style="font-size:0.72rem;">静電気</div>
+          <div class="topic-meta">4節 / 64問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-em);"
+           href="https://sato-ct7-gh.github.io/Current/" target="_blank" rel="noopener"
+           title="ELE02　§1 電流の定義・オームの法則・抵抗　§2 ジュール熱・電力・電力量・分流器と倍率器　§3 キルヒホッフの法則">
+          <div class="topic-num-badge" style="background:var(--c-em);">2</div>
+          <div class="topic-label" style="font-size:0.72rem;">電気と抵抗</div>
+          <div class="topic-meta">3節 / 51問</div>
+        </a>
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-em);"
+           href="https://sato-ct7-gh.github.io/Magnetism/" target="_blank" rel="noopener"
+           title="ELE03　§1 磁場・磁界の性質　§2 電流が磁場（磁界）から受ける力　§3 電磁誘導の基礎　§4 誘導起電力の大きさ・自己誘導　§5 交流　§6 電磁波・半導体">
+          <div class="topic-num-badge" style="background:var(--c-em);">3</div>
+          <div class="topic-label" style="font-size:0.64rem;">磁気・電磁誘導</div>
+          <div class="topic-meta">6節 / 119問</div>
+        </a>
+      </div>
+    </div>
+    <!-- 原子 -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-roman" style="background:var(--c-atom);">V</div>
+        <div>
+          <div class="field-name-jp" style="color:var(--c-atom);">原子</div>
+          <div class="field-name-en">Atomic Physics</div>
+        </div>
+        <span class="field-count">1 単元 ・ 87 問</span>
+      </div>
+      <div class="btn-grid">
+        <a class="topic-btn topic-btn-active" style="border-color:var(--c-atom);"
+           href="https://sato-ct7-gh.github.io/Atomic/" target="_blank" rel="noopener"
+           title="ATM01　§1 原子と原子核　§2 J.J.トムソンの実験　§3 コンプトン効果　§4 原子核　§5 ボーアの水素モデル　§6 放射線と原子核反応、素粒子">
+          <div class="topic-num-badge" style="background:var(--c-atom);">1</div>
+          <div class="topic-label" style="font-size:0.72rem;">原子と原子核</div>
+          <div class="topic-meta">6節 / 87問</div>
+        </a>
+      </div>
+    </div>
+
+</div>
+
+<div class="hub-foot">
+  全 14 単元・61 セクション・852 問<br>
+  最終更新 2026年8月14日
+</div>
+
+</body>
+</html>
