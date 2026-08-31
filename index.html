@@ -91,25 +91,32 @@ header {
 
 /* ── マイページ導線（自分の記録・出席状況） ── */
 .mypage-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3等分 */
   gap: 10px;
-  flex-wrap: wrap;
 }
 .mypage-btn {
-  flex: 1;
-  min-width: 190px;
   display: flex;
+  flex-direction: column;                  /* 幅が狭いので縦積み */
   align-items: center;
-  gap: 11px;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
   background: var(--surface);
   border: 1.5px solid var(--accent);
   border-radius: 12px;
-  padding: 13px 16px;
+  padding: 13px 6px 11px;
+  min-height: 96px;
   text-decoration: none;
   color: var(--accent);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.79rem;
+  line-height: 1.35;
   transition: all 0.18s;
+}
+@media (max-width: 380px) {
+  .mypage-row { gap: 7px; }
+  .mypage-btn { padding: 11px 3px 9px; font-size: 0.71rem; }
 }
 .mypage-btn:hover {
   background: var(--accent);
@@ -118,15 +125,17 @@ header {
   box-shadow: 0 4px 12px rgba(26,111,212,0.25);
 }
 .mypage-ico {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   flex-shrink: 0;
+  line-height: 1;
 }
 .mypage-sub {
   display: block;
-  font-size: 0.68rem;
   font-weight: 400;
-  color: var(--text-dim);
-  margin-top: 1px;
+  font-size: 0.63rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.4;
 }
 .mypage-btn:hover .mypage-sub { color: rgba(255,255,255,0.85); }
 
@@ -250,12 +259,17 @@ header {
     <a class="mypage-btn" target="_blank" rel="noopener"
        href="https://script.google.com/a/macros/gl.pen-kanagawa.ed.jp/s/AKfycbzpJ0IXTVP6zDWfvf95JpaammvPpSXAelGAVG2Us1sZufCmUzB01q49MJs8DyIM01OC/exec?view=progress">
       <span class="mypage-ico">📊</span>
-      <span>自分の学習記録を見る<span class="mypage-sub">単元ごとの到達状況</span></span>
+      <span>学習記録<span class="mypage-sub">単元の到達状況</span></span>
+    </a>
+    <a class="mypage-btn" target="_blank" rel="noopener"
+       href="https://script.google.com/macros/s/AKfycbwKm4CjLTnGm3lzL1yJ9U0Md_Urz9OkGNnQJQuRiRfJiGeR7TK86Flw2NKz2ZJycZCVBA/exec">
+      <span class="mypage-ico">📝</span>
+      <span>小テスト記録<span class="mypage-sub">小テストの結果</span></span>
     </a>
     <a class="mypage-btn" target="_blank" rel="noopener"
        href="https://script.google.com/a/macros/gl.pen-kanagawa.ed.jp/s/AKfycbzpJ0IXTVP6zDWfvf95JpaammvPpSXAelGAVG2Us1sZufCmUzB01q49MJs8DyIM01OC/exec?view=attend">
       <span class="mypage-ico">🗓️</span>
-      <span>出席状況を確認<span class="mypage-sub">授業数・出欠・欠席割合</span></span>
+      <span>出席状況<span class="mypage-sub">出欠と欠席割合</span></span>
     </a>
   </div>
 
